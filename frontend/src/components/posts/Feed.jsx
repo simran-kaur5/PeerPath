@@ -145,6 +145,11 @@ export default function Feed() {
                 ...prev,
                 [postId]: false
             }));
+        }finally {
+            setCommentLoading(prev => ({
+                ...prev,
+                [postId]: false
+            }));
         }
     }
 
