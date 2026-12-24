@@ -53,7 +53,6 @@ export const isOwner = async (req,res,next)=>{
 
         next()
     }catch(error){
-        console.log(error)
         next(error)
     }
 }
@@ -69,7 +68,6 @@ export const validateBody = (req,res,next)=>{
 }
 
 export const verifyAIToken = (req,res,next)=>{
-    console.log("hi")
     try{
         const authHeader = req.headers.authorization;
 

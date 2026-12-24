@@ -31,8 +31,7 @@ export const createPost = async(req, res)=>{
             "author",
             "username name profilePicture"
         );
-        console.log(newPost)
-
+        
         res.status(StatusCodes.CREATED).json({
             message:"Post created sucessfully",
             post: newPost

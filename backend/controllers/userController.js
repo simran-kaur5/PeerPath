@@ -92,7 +92,7 @@ export const getUsers = async(req,res)=>{
 
         return res.status(StatusCodes.OK).json({users})
     }catch(error){
-        console.log("Fetch users failed", error)
+        console.error("Fetch users failed", error)
 
         return res.status(StatusCodes.BAD_REQUEST).json({
             message: "Unable to fetch users"
@@ -170,7 +170,8 @@ export const loginUser = (req,res,next)=>{
 
             req.session.save((saveErr) => {
                 if (saveErr) return next(saveErr);
-
+                
+                
                 return res.status(StatusCodes.OK).json({
                     message: "Login successful",
                     user: {
@@ -242,10 +243,9 @@ export const getPublicUser = async(req,res)=>{
                 message : "User not Found"
             })
         }
-        console.log(user)
         return res.status(StatusCodes.OK).json({user})
     }catch(error){
-        console.log("Fetch public profile failed", error)
+        console.error("Fetch public profile failed", error)
 
         if (error.name === "CastError") {
             return res.status(StatusCodes.BAD_REQUEST).json({

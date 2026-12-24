@@ -82,7 +82,6 @@ export const createConversation = async (req, res)=>{
             conversation
         })
     }catch(error){
-        console.error("Create conversation error:", error)
         return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
             message: "Unable to create conversation"
         })

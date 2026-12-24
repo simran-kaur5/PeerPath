@@ -35,9 +35,6 @@ export function initializeSocket(httpServer, allowedOrigins, sessionMiddleware){
 
         const typingConversations  = new Set()
 
-        console.log("Authenticated user connected:", userId)
-        console.log("Socket ID:", socket.id);
-
         socket.on("typing", async(data)=>{
             const isValid = await handleTyping(socket, io,data);
 
@@ -58,7 +55,6 @@ export function initializeSocket(httpServer, allowedOrigins, sessionMiddleware){
             for (const conversationId of typingConversations) {
                 await notifyStoppedTyping(socket, io, conversationId);
             }
-            console.log("Socket disconnected:", userId);
         })
     })
 
