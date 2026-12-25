@@ -20,7 +20,7 @@ export default function MyConnections(){
                 const response = await connectionAPI.get("/")
                 setConnections(Array.isArray(response.data.connections)? response.data.connections: [])
             }catch(error){
-                console.log("error", error.response?.data?.message || "Unable to load your connections")
+                console.error("error", error.response?.data?.message || "Unable to load your connections")
                 setError("Unable to load your connections")
             }finally{
                 setLoading(false)

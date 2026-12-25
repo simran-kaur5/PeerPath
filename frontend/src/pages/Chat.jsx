@@ -20,6 +20,14 @@ function Chat() {
 
     useEffect(() =>{
         socket.connect();
+
+        socket.on("connect_error", (error) => {
+            console.error("Socket error:", error.message);
+        });
+
+        socket.on("connect", () => {
+            console.log("Socket connected:", socket.id);
+        });
         return () =>{
             socket.disconnect()
         }
@@ -53,7 +61,7 @@ function Chat() {
                 try{
                     await messageAPI.patch(`/${conversationId}/read`)
                 }catch(error){
-                    console.log("Error marking messages as read:", error)
+                    console.error("Error marking messages as read:", error)
                 }
             }
         }
@@ -146,7 +154,7 @@ function Chat() {
                     userAPI.get("/me")
                 ])
 
-                const currentUserId = userRes.data.user._id
+                const currentUserId = userRes.data.user.id
 
                 const conversation = conversationRes.data.data.find(
                     conv => String(conv._id) === String(conversationId)

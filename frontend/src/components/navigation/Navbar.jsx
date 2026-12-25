@@ -66,7 +66,7 @@ export default function Navbar(){
             setisLogin(false)
             navigate("/login")
         }catch(error){
-            console.log("Logout failed",error)
+            console.error("Logout failed",error)
         }
     }
 

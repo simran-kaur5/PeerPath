@@ -7,7 +7,6 @@ export default function Profile() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    // console.log("hi")
     useEffect(() => {
         const fetchProfile = async () => {
             try {
@@ -16,7 +15,7 @@ export default function Profile() {
                 const response = await userAPI.get("/me");
                 setUser(response.data.user);
             } catch (err) {
-                console.log(err)
+                console.error(err)
                 setError(
                     err.response?.data?.message || "Unable to load profile"
                 );

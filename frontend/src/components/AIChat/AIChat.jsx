@@ -99,9 +99,6 @@ function AIChat(){
             formData.append("image", image);
         }
 
-         console.log("Draft ID:", draftId);
-        console.log("FormData entries:", [...formData.entries()]);
-
         try{
             // Get a fresh JWT from Express
             const tokenResponse = await userAPI.get("/ai-token",{

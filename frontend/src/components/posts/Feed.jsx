@@ -174,7 +174,7 @@ export default function Feed() {
                 });
         })
         }catch(error){
-            console.log("Failed to delete comment",error)
+            console.error("Failed to delete comment",error)
             setError(error.response?.data?.message || "Could not delete comment.")
         }
     }

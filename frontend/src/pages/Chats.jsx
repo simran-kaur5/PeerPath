@@ -19,7 +19,7 @@ function Chats(){
                 ])
 
                 setConversations(conversationRes.data.data)
-                seturrentUserId(userRes.data.user._id)
+                seturrentUserId(userRes.data.user.id)
             }catch(error){
                 console.error("Failed to fetch chats:", error)
             }finally{
@@ -53,7 +53,7 @@ function Chats(){
         return () =>{
             socket.off("new-message", handleNewMessage)
         }
-    })
+    }, [])
 
     useEffect(() => {
         const handleMessageDeleted = ({ conversationId, lastMessage, wasUnread }) => {
@@ -94,7 +94,7 @@ function Chats(){
 
             {conversations.map((conversation)=>{
                 const otherUser = conversation.participants.find(
-                    user => user._id !== currentUserId
+                    user => String(user._id) !== String(currentUserId)
                 )
 
                 if(!otherUser){

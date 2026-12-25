@@ -23,7 +23,6 @@ export default function People(){
     useEffect(()=>{
         const fetchUsers = async () =>{
             try{
-                console.log("hi")
                 const response = await userAPI.get("/");
                 setUsers(response.data.users)
             }catch (err) {
@@ -128,7 +127,7 @@ export default function People(){
                                 status: response.data.status
                             }
                         }catch(error){
-                            console.log("Failed to check status",error)
+                            console.error("Failed to check status",error)
                             return {
                                 id: person._id,
                                 status: "unknown"

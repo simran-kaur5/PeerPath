@@ -36,12 +36,11 @@ export default function CreatePost({onPostCreated}) {
             const response = await postAPI.post("/",formData)
             onPostCreated(response.data.post)
 
-            console.log("Post created", response.data)
 
             setPostText("")
             setSelectedImage(null)
         }catch(error){
-            console.log("Failed to create post", error)
+            console.error("Failed to create post", error)
             if (error.response?.status === 401) {
                 navigate("/login");
                 return;
